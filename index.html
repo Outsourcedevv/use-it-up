@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://images.openfoodfacts.org https://www.themealdb.com https://upload.wikimedia.org https://thumb.wikimedia.org https://live.staticflickr.com; media-src 'self' blob:; object-src 'none'; base-uri 'none'; connect-src 'self' https://www.themealdb.com https://search.openfoodfacts.org https://world.openfoodfacts.org">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Tell it what food you have and what you cook with, and it finds you a meal.">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Use It Up">
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#0be56a">
+<title>Use It Up</title>
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="look.css">
+</head>
+<body>
+
+<div id="air" aria-hidden="true"><i></i><i></i><i></i></div>
+<canvas id="live" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="brand" href="#cook">Use It <span>Up</span></a>
+  <nav class="seg" aria-label="Main">
+    <a href="#cook" data-tab="cook">Cook</a>
+    <a href="#recipes" data-tab="recipes">Recipes</a>
+    <a href="#kitchen" data-tab="kitchen"><span class="wide">My kitchen</span><span class="thin">Kitchen</span> <span id="kitchen-count" class="count"></span></a>
+    <a href="#find" data-tab="find">Find<span class="wide">&nbsp;food</span></a>
+    <a href="#shop" data-tab="shop">Shop<span class="wide">ping</span> <span id="shop-count" class="count"></span></a>
+  </nav>
+</header>
+
+<main>
+  <section id="cook" hidden>
+    <div id="hero" class="hero" data-ground="">
+      <div class="say">
+        <h1 id="ask"></h1>
+        <div class="seg big" id="meal" role="group" aria-label="Which meal"></div>
+        <div id="dish" aria-live="polite"></div>
+      </div>
+      <a class="plate" id="plate"></a>
+    </div>
+
+    <div class="cookers" data-ground="">
+      <div class="in">
+        <div class="head"><h2>What do you cook with?</h2><p id="gear-count"></p></div>
+        <div class="gear" id="gear" role="group" aria-label="What you cook with"></div>
+      </div>
+    </div>
+
+    <div class="wide-in ask" data-ground="">
+      <div><h2 id="energy-label" class="mid">How much energy have you got?</h2>
+        <div class="seg" id="energy" role="group" aria-labelledby="energy-label"></div></div>
+      <form id="quick-form" class="quick">
+        <label for="quick-box" class="mid">What's in the kitchen?</label>
+        <div class="add-row"><input id="quick-box" type="text" autocomplete="off" placeholder="eggs, half a cabbage, rice"><button class="main" type="submit">Add it</button></div>
+        <div class="row"><button class="text" type="button" data-act="scan">Scan a barcode</button><button class="text" type="button" data-act="avoid" id="avoid-button"></button></div>
+      </form>
+    </div>
+    <div id="shelf" class="wide-in" data-ground=""></div>
+    <div id="meals" class="wide-in" data-ground=""></div>
+    <div id="rows"></div>
+  </section>
+
+  <section id="recipes" hidden>
+    <div class="title"><h1>All the recipes</h1><button class="main" data-act="surprise">Surprise me</button></div>
+    <form id="book-form" class="panel add">
+      <label for="book-box">Search</label>
+      <div class="add-row">
+        <input id="book-box" type="search" autocomplete="off" placeholder="curry, brownies, something with mushrooms">
+        <button class="main" type="submit">Search</button>
+      </div>
+      <div class="seg" id="book-meal" role="group" aria-label="Meal"></div>
+      <div class="shops" id="kinds" role="group" aria-label="Kind of food"></div>
+      <div class="add-row">
+        <select id="book-from" aria-label="Country"></select>
+        <select id="book-time" aria-label="Time"><option value="0">Any amount of time</option><option value="20">20 minutes or less</option><option value="30">30 minutes or less</option><option value="45">45 minutes or less</option><option value="60">An hour or less</option></select>
+        <select id="book-hard" aria-label="Difficulty"></select>
+        <select id="book-sort" aria-label="Order"><option value="best">Best picks first</option><option value="have">What I have the most of</option><option value="fast">Quickest first</option><option value="easy">Easiest first</option></select>
+      </div>
+    </form>
+    <div id="book"></div>
+    <p class="credit" id="book-credit"></p>
+  </section>
+
+  <section id="kitchen" hidden>
+    <h1>My kitchen</h1>
+    <form id="add-form" class="panel add">
+      <label for="add-box">What have you got?</label>
+      <div class="add-row">
+        <input id="add-box" type="text" autocomplete="off" placeholder="eggs, milk, half a cabbage">
+        <button class="main" type="submit">Add</button>
+        <button class="second" type="button" data-act="scan">Scan a barcode</button>
+      </div>
+      <p class="hint">Type a few at once with commas between them, or tap things below. Oil, salt and pepper are already counted.</p>
+    </form>
+    <div id="have"></div>
+    <div id="picker"></div>
+  </section>
+
+  <section id="find" hidden>
+    <h1>Find food in Irish shops</h1>
+    <form id="find-form" class="panel add">
+      <label for="find-box">Search for a product</label>
+      <div class="add-row">
+        <input id="find-box" type="search" autocomplete="off" placeholder="Brennans bread">
+        <button class="main" type="submit">Search</button>
+        <button class="second" type="button" data-act="scan">Scan a barcode</button>
+      </div>
+      <div class="shops" id="shops" role="group" aria-label="Shop"></div>
+    </form>
+    <div id="found" aria-live="polite"></div>
+    <p class="credit">Products come from <a href="https://ie.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a>, a free database made by volunteers (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Open Database Licence</a>). It doesn't have everything, and some details can be wrong or old.</p>
+  </section>
+
+  <section id="shop" hidden>
+    <h1>Shopping list</h1>
+    <form id="shop-form" class="panel add">
+      <label for="shop-box">Need something?</label>
+      <div class="add-row">
+        <input id="shop-box" type="text" autocomplete="off" placeholder="bread, washing-up liquid">
+        <button class="main" type="submit">Add</button>
+      </div>
+    </form>
+    <div id="shop-list"></div>
+  </section>
+
+  <section id="recipe" hidden>
+    <div id="recipe-top"></div>
+    <div id="recipe-body"></div>
+  </section>
+</main>
+
+<footer><p>Use It Up</p><button class="text" id="install" hidden>Install the app</button> <button class="text" data-act="calm" id="calm"></button></footer>
+
+<div id="timers" aria-label="Timers"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="box" aria-labelledby="box-title"></dialog>
+
+<script src="food.js"></script>
+<script src="shops.js"></script>
+<script src="scan.js"></script>
+<script src="kitchen3d.js"></script>
+<script src="dishes.js"></script>
+<script src="scene.js"></script>
+<script src="gear.js"></script>
+<script src="photos.js"></script>
+<script src="world.js"></script>
+<script src="picks.js"></script>
+<script src="online.js"></script>
+<script src="app.js"></script>
+<script src="install.js"></script>
+</body>
+</html>
